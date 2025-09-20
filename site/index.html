@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Мои любимые сериалы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🎬 Мои любимые сериалы</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Название (рус.)</th>
+        <th>Оригинал</th>
+        <th>Рейтинг</th>
+        <th>Годы</th>
+      </tr>
+    </thead>
+    <tbody id="series-list">
+      <tr><td colspan="4">Загрузка...</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    async function loadSeries() {
+      try {
+        const r = await fetch('favorites.json', { cache: 'no-store' });
+        const data = await r.json();
+        const tbody = document.getElementById('series-list');
+        tbody.innerHTML = '';
+        data.forEach(s => {
+          tbody.innerHTML += `
+            <tr>
+              <td>${s.title}</td>
+              <td>${s.original}</td>
+              <td>${s.rating}</td>
+              <td>${s.years}</td>
+            </tr>
+          `;
+        });
+      } catch {
+        document.getElementById('series-list').innerHTML =
+          '<tr><td colspan="4">Ошибка загрузки</td></tr>';
+      }
+    }
+    loadSeries();
+    setInterval(loadSeries, 5000);
+  </script>
+</body>
+</html>
